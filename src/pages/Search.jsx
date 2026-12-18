@@ -6,11 +6,25 @@ function Search() {
   const [shows, setShows] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [recentSearches, setRecentSearches] = useState(() => {
+    try {
+      const saved = localStorage.getItem("recentSearches");
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
 
-  async function handleSubmit(e) {
-    e.preventDefault();
+  function saveSearch(term) {
+    const updated = [term, ...recentSearches.filter((t) => t !== term)].slice(0, 5);
+    setRecentSearches(updated);
+    localStorage.setItem("recentSearches", JSON.stringify(updated));
+  }
 
-    if (query.trim() === "") {
+  async function runSearch(term) {
+    const trimmed = term.trim();
+
+    if (trimmed === "") {
       setMessage("Skriv något i sökfältet först.");
       setShows([]);
       return;
@@ -22,7 +36,7 @@ function Search() {
 
     try {
       const response = await fetch(
-        `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(query.trim())}`
+        `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(trimmed)}`
       );
 
       if (!response.ok) {
@@ -33,6 +47,7 @@ function Search() {
       const results = data.map((item) => item.show);
 
       setShows(results);
+      saveSearch(trimmed);
 
       if (results.length === 0) {
         setMessage("Inga resultat hittades.");
@@ -43,6 +58,16 @@ function Search() {
     } finally {
       setLoading(false);
     }
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    runSearch(query);
+  }
+
+  function handleRecentClick(term) {
+    setQuery(term);
+    runSearch(term);
   }
 
   return (
@@ -59,6 +84,21 @@ function Search() {
         <button type="submit">Sök</button>
       </form>
 
+      {recentSearches.length > 0 && (
+        <div>
+          <p>Senaste sökningar:</p>
+          <ul>
+            {recentSearches.map((term) => (
+              <li key={term}>
+                <button type="button" onClick={() => handleRecentClick(term)}>
+                  {term}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {loading && <p>Laddar...</p>}
       {error && <p>{error}</p>}
       {message && <p>{message}</p>}
@@ -73,5 +113,3 @@ function Search() {
 }
 
 export default Search; 
-
-  
