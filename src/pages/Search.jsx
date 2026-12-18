@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Card from "../components/Card";
 
 function Search() {
   const [query, setQuery] = useState("");
@@ -103,13 +104,13 @@ function Search() {
       {error && <p>{error}</p>}
       {message && <p>{message}</p>}
 
-      <ul>
+      <div className="card-grid">
         {shows.map((show) => (
-          <li key={show.id}>{show.name}</li>
+          <Card key={show.id} show={show} />
         ))}
-      </ul>
+      </div>
     </div>
   );
 }
 
-export default Search; 
+export default Search;  
