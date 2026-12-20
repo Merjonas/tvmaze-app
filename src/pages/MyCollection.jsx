@@ -10,7 +10,7 @@ function MyCollection() {
   if (favorites.length === 0) {
     return (
       <div>
-        <h1>Min samling</h1>
+        <h1 className="collection-title">Min samling</h1>
         <p>Du har inga favoriter än.</p>
         <Link to="/">Till översikten</Link>
       </div>
@@ -19,22 +19,33 @@ function MyCollection() {
     return (
       <>
         <div>
-          <h1>Min samling</h1>
-          <p>Antal favoriter: {favorites.length}</p>
+          <h1 className="collection-title">Min samling</h1>
+          <p className="collection-count">
+              Antal favoriter: {favorites.length}
+           </p>
         </div>
+         <div className="collection-container">
+             {favorites.map((favorite) => (
+          <div key={favorite.id} className="collection-item">
 
-        {favorites.map((favorite) => (
-          <div key={favorite.id}>
-            {favorite.name}
-            <button style={{ marginLeft: "20px" }} type="button" onClick={() => removeFavorite(favorite.id)}>
+            <div className="collection-header">
+               <span className="collection-name">
+              {favorite.name}
+               </span>
+               <button className="collection-remove-btn" type="button" onClick={() => removeFavorite(favorite.id)}>
                      Ta bort
-            </button>
+                </button>
+              
+            </div>
+          
 
             <CollectionForm favorite={favorite} />
 
          
           </div>
         ))}
+         </div>
+       
       </>
     );
   }

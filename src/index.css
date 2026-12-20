@@ -1,1 +1,134 @@
+/* Global styles */
+body {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  background: #374151;
+  color: #f9fafb;
+}
 
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  background-color: #111827;
+  padding: 20px;
+  max-width: 900px;
+  margin: 20px auto;
+ border-radius: 15px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  font-family: Arial, sans-serif;
+  padding: 10px 15px;
+  border-radius: 6px;
+}
+
+.navbar a.active {
+  background-color: #374151;
+  font-weight: bold;
+}
+
+.navbar a:hover {
+  background-color: #4b5563;
+}
+
+/* Min samling */
+
+.collection-title {
+  font-size: 32px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+
+.collection-item {
+  background-color: #1F2937;
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 10px;
+  max-width: 900px;
+  font-family: Arial, sans-serif;
+}
+
+.collection-note {
+  min-height: 80px;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: inherit;
+}
+.collection-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.collection-rating {
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 16px;
+  width: 200px;
+  cursor: pointer;
+}
+
+.collection-name {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.collection-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.collection-count {
+  text-align: center;
+  font-size: 18px;
+  color: #d1d5db;
+   font-family: Arial, sans-serif;
+}
+
+.collection-container {
+  background-color: #111827;
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+
+.collection-remove-btn {
+  background-color: #dc2626;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 20px;
+}
+
+.collection-save-btn {
+  background-color: #15803d;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 120px;
+}
+
+.collection-remove-btn:hover {
+  background-color: #b91c1c;
+}
+
+.collection-save-btn:hover {
+  background-color: #166534;
+}

@@ -18,19 +18,20 @@ function CollectionForm({ favorite }) {
   }
 
   return (
-    <form onSubmit={(event) => event.preventDefault()}>
+    <form className="collection-form" onSubmit={(event) => event.preventDefault()}>
       <label>Personlig anteckning</label>
-      <textarea
+      
+        <textarea
         placeholder="Skriv din anteckning här..."
         value={notes[favorite.id] || ""}
-        onChange={(event) => handleNoteChange(favorite.id, event.target.value)}
+        onChange={(event) => handleNoteChange(favorite.id, event.target.value)} className="collection-note"
       />
 
       <select
         value={ratings[favorite.id] || ""}
         onChange={(event) =>
-          handleRatingChange(favorite.id, event.target.value)
-        }
+          handleRatingChange(favorite.id, event.target.value)   
+        }   className="collection-rating"
       >
         <option value="">Välj betyg</option>
         <option value="1">1</option>
@@ -40,7 +41,9 @@ function CollectionForm({ favorite }) {
         <option value="5">5</option>
       </select>
 
-      <button type="submit">Spara</button>
+    
+      
+      <button className="collection-save-btn"  type="submit">Spara</button>
     </form>
   );
 }
