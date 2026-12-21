@@ -48,16 +48,17 @@ function Search() {
       const results = data.map((item) => item.show);
 
       setShows(results);
-      saveSearch(trimmed);
 
       if (results.length === 0) {
         setMessage("Inga resultat hittades.");
+        } else {
+        saveSearch(trimmed); 
       }
     } catch (err) {
-      setError(err.message);
+      setError(err.message); 
       setShows([]);
     } finally {
-      setLoading(false);
+      setLoading(false); 
     }
   }
 
