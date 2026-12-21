@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 
-function card ({ show, children }) {
-    const year = show.premiered ? show.premiered.slice(0. 4) : "Okänt år";
+function Card ({ show, children }) {
+    const year = show.premiered ? show.premiered.slice(0, 4) : "Okänt år";
 
     return (
         <article className="card">
             <Link to={`/item/${show.id}`} className="card-link">
-                {show.image?.medium = (
+                {show.image?.medium ? (
                     <img src={show.image.medium} alt={show.name} loading="lazy" />
                 ) : (
                     <div className="card-placeholder">Ingen bild tillgänglig</div>
@@ -24,4 +24,4 @@ function card ({ show, children }) {
     );
 }
 
-export default card;
+export default Card;
