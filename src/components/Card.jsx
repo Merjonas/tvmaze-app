@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-function card ({ show, children }) {
+function Card({ show, children }) {
     const year = show.premiered ? show.premiered.slice(0, 4) : "Okänt år";
 
     return (
@@ -24,4 +24,4 @@ function card ({ show, children }) {
     );
 }
 
-export default card;
+export default Card;
