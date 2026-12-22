@@ -11,8 +11,10 @@ function MyCollection() {
     return (
       <div>
         <h1 className="collection-title">Min samling</h1>
-        <p>Du har inga favoriter än.</p>
-        <Link to="/">Till översikten</Link>
+        <p className="collection-description">Du har inga favoriter än.</p>
+        <Link className="collection-link" to="/">
+          Till översikten
+        </Link>
       </div>
     );
   } else {

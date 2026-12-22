@@ -45,7 +45,21 @@ body {
   text-align: center;
   font-family: Arial, sans-serif;
 }
+.collection-description {
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 20px;
+  font-family: Arial, sans-serif;
+}
 
+.collection-link {
+  color: #3b82f6;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
 
 .collection-item {
   background-color: #1F2937;

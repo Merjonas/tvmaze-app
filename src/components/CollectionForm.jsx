@@ -1,8 +1,19 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function CollectionForm({ favorite }) {
   const [notes, setNotes] = useState({});
   const [ratings, setRatings] = useState({});
+  const [noteError, setNoteError] = useState("");
+  const [ratingError, setRatingError] = useState("");
+
+  useEffect(() => {
+  const savedNotes = JSON.parse(localStorage.getItem("notes")) || {};
+  const savedRatings = JSON.parse(localStorage.getItem("ratings")) || {};
+
+  setNotes(savedNotes);
+  setRatings(savedRatings);
+}, []);
+
 
   function handleNoteChange(id, value) {
     setNotes((prevNotes) => ({
@@ -17,21 +28,62 @@ function CollectionForm({ favorite }) {
     }));
   }
 
+  function handleSubmit(event) {
+  event.preventDefault();
+  if  (!notes[favorite.id] || !notes[favorite.id].trim()) {
+    setNoteError("Anteckning får inte vara tom.");
+  }else {
+      setNoteError("");
+  }
+  if (!ratings[favorite.id]) {
+    setRatingError("Betyg får inte vara tomt.");
+  }else {
+    
+    setRatingError("");
+  }
+
+  if (!notes[favorite.id] || !notes[favorite.id].trim() || !ratings[favorite.id]) {
+  return;
+}
+    const savedNotes = JSON.parse(localStorage.getItem("notes")) || {};
+
+    savedNotes[favorite.id] = notes[favorite.id];
+
+    localStorage.setItem("notes", JSON.stringify(savedNotes));
+  
+
+    const savedRatings = JSON.parse(localStorage.getItem("ratings")) || {};
+
+   savedRatings[favorite.id] = ratings[favorite.id];
+
+   localStorage.setItem("ratings", JSON.stringify(savedRatings));
+console.log("Formuläret är godkänt");
+}
+
   return (
-    <form className="collection-form" onSubmit={(event) => event.preventDefault()}>
+    <form
+      className="collection-form"
+      onSubmit={handleSubmit}
+    >
       <label>Personlig anteckning</label>
-      
-        <textarea
+
+      <textarea
         placeholder="Skriv din anteckning här..."
         value={notes[favorite.id] || ""}
-        onChange={(event) => handleNoteChange(favorite.id, event.target.value)} className="collection-note"
+        onChange={(event) => handleNoteChange(favorite.id, event.target.value)}
+        className="collection-note"
+       
       />
+
+        {noteError && <p className="error-message">{noteError}</p>}
 
       <select
         value={ratings[favorite.id] || ""}
         onChange={(event) =>
-          handleRatingChange(favorite.id, event.target.value)   
-        }   className="collection-rating"
+          handleRatingChange(favorite.id, event.target.value)
+        
+        }
+        className="collection-rating"
       >
         <option value="">Välj betyg</option>
         <option value="1">1</option>
@@ -40,10 +92,11 @@ function CollectionForm({ favorite }) {
         <option value="4">4</option>
         <option value="5">5</option>
       </select>
+        {ratingError && <p className="error-message">{ratingError}</p>}
 
-    
-      
-      <button className="collection-save-btn"  type="submit">Spara</button>
+      <button className="collection-save-btn" type="submit">
+        Spara
+      </button>
     </form>
   );
 }
