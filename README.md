@@ -94,7 +94,7 @@ Genom att skriva våra namn nedan godkänner vi kontraktet.
 | Namn | Datum |
 |---|---|
 | Jonas | 17/12-26 |
-| _fyll i_ | _fyll i_ |
+ | Maryam Raufi | 22/12-2026 |
 | _fyll i_ | _fyll i_ |
 | _fyll i_ | _fyll i_ |
 
@@ -207,4 +207,4 @@ src/
   App.jsx       Routes
   main.jsx      BrowserRouter + FavoritesProvider
   index.css     Gemensam CSS
-```
+``` 
