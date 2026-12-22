@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Card from "../components/Card";
+import FavoriteButton from "../components/FavoriteButton";
 
 function Search() {
   const [query, setQuery] = useState("");
@@ -107,7 +108,9 @@ function Search() {
 
       <div className="card-grid">
         {shows.map((show) => (
-          <Card key={show.id} show={show} />
+        <Card key={show.id} show={show}>
+          <FavoriteButton show={show} />
+          </Card>
         ))}
       </div>
     </div>

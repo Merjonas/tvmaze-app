@@ -1,5 +1,58 @@
+import { Link } from "react-router-dom";
+import { useFavorites } from "../context/FavoritesContext";
+import CollectionForm from "../components/CollectionForm";
+import Card from "../components/Card";
+
+
+
 function MyCollection() {
-  return <h1>Min samling</h1>;
+  const { favorites, removeFavorite } = useFavorites();
+
+  if (favorites.length === 0) {
+    return (
+      <div>
+        <h1 className="collection-title">Min samling</h1>
+        <p className="collection-description">Du har inga favoriter än.</p>
+        <Link className="collection-link" to="/">
+          Till översikten
+        </Link>
+      </div>
+    );
+  } else {
+    return (
+      <>
+        <div>
+          <h1 className="collection-title">Min samling</h1>
+          <p className="collection-count">
+              Antal favoriter: {favorites.length}
+           </p>
+        </div>
+         <div className="collection-container">
+             {favorites.map((favorite) => (
+          <div key={favorite.id} className="collection-item">
+
+            <div className="collection-header">
+              
+             <Card show={favorite} > 
+               
+               <button className="collection-remove-btn" type="button" onClick={() => removeFavorite(favorite.id)}>
+                     Ta bort
+                </button>
+
+             </Card>
+              
+            </div>
+        
+            <CollectionForm favorite={favorite} />
+
+         
+          </div>
+        ))}
+         </div>
+       
+      </>
+    );
+  }
 }
 
 export default MyCollection;
