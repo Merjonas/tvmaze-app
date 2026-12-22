@@ -22,7 +22,7 @@
 }
 
 .collection-item {
-  background-color: #1F2937;
+  background-color: #fff;
   padding: 20px;
   margin: 20px auto;
   border-radius: 10px;
@@ -58,7 +58,7 @@
 
 .collection-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   margin-bottom: 15px;
 }
@@ -66,12 +66,12 @@
 .collection-count {
   text-align: center;
   font-size: 18px;
-  color: #d1d5db;
+  color: #555;
    font-family: Arial, sans-serif;
 }
 
 .collection-container {
-  background-color: #111827;
+  background-color: #e5e7eb;
   max-width: 1000px;
   margin: 20px auto;
   padding: 20px;
@@ -79,14 +79,14 @@
 }
 
 
-.collection-remove-btn {
+.card .collection-remove-btn {
   background-color: #dc2626;
   color: white;
   padding: 8px 16px;
   border: none;
   border-radius: 6px;
   cursor: pointer;
-  margin-left: 20px;
+  margin: 8px 12px 12px;
 }
 
 .collection-save-btn {

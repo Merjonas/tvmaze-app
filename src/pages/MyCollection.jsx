@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useFavorites } from "../context/FavoritesContext";
 import CollectionForm from "../components/CollectionForm";
+import Card from "../components/Card";
 
 
 
@@ -31,16 +32,17 @@ function MyCollection() {
           <div key={favorite.id} className="collection-item">
 
             <div className="collection-header">
-               <span className="collection-name">
-              {favorite.name}
-               </span>
+              
+             <Card show={favorite} > 
+               
                <button className="collection-remove-btn" type="button" onClick={() => removeFavorite(favorite.id)}>
                      Ta bort
                 </button>
+
+             </Card>
               
             </div>
-          
-
+        
             <CollectionForm favorite={favorite} />
 
          

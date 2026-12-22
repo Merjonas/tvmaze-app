@@ -65,9 +65,15 @@ console.log("Formuläret är godkänt");
       className="collection-form"
       onSubmit={handleSubmit}
     >
-      <label>Personlig anteckning</label>
+     <label htmlFor={`note-${favorite.id}`}>
+          Personlig anteckning
+       
+    </label>
+
+     
 
       <textarea
+        id={`note-${favorite.id}`}
         placeholder="Skriv din anteckning här..."
         value={notes[favorite.id] || ""}
         onChange={(event) => handleNoteChange(favorite.id, event.target.value)}
@@ -76,8 +82,15 @@ console.log("Formuläret är godkänt");
       />
 
         {noteError && <p className="error-message">{noteError}</p>}
+         
+        <label htmlFor={`rating-${favorite.id}`}>
+            Personligt betyg
+        </label>
 
+        
+          
       <select
+        id={`rating-${favorite.id}`}
         value={ratings[favorite.id] || ""}
         onChange={(event) =>
           handleRatingChange(favorite.id, event.target.value)
