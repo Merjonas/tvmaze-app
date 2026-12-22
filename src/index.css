@@ -1,3 +1,111 @@
+/* Min samling */
+
+.collection-title {
+  font-size: 32px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+.collection-description {
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.collection-link {
+  color: #3b82f6;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.collection-item {
+  background-color: #fff;
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 10px;
+  max-width: 900px;
+  font-family: Arial, sans-serif;
+}
+
+.collection-note {
+  min-height: 80px;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: inherit;
+}
+.collection-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.collection-rating {
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 16px;
+  width: 200px;
+  cursor: pointer;
+}
+
+.collection-name {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.collection-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.collection-count {
+  text-align: center;
+  font-size: 18px;
+  color: #555;
+   font-family: Arial, sans-serif;
+}
+
+.collection-container {
+  background-color: #e5e7eb;
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+
+.card .collection-remove-btn {
+  background-color: #dc2626;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 8px 12px 12px;
+}
+
+.collection-save-btn {
+  background-color: #15803d;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 120px;
+}
+
+.collection-remove-btn:hover {
+  background-color: #b91c1c;
+}
+
+.collection-save-btn:hover {
+  background-color: #166534;
+}
 * {box-sizing: border-box; }
 
 body {
