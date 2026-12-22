@@ -1,5 +1,14 @@
 import { useState, useEffect } from "react";
 
+function readStorage(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || {};
+  } catch {
+    return {};
+  }
+}
+
+
 function CollectionForm({ favorite }) {
   const [notes, setNotes] = useState({});
   const [ratings, setRatings] = useState({});
@@ -7,8 +16,8 @@ function CollectionForm({ favorite }) {
   const [ratingError, setRatingError] = useState("");
 
   useEffect(() => {
-  const savedNotes = JSON.parse(localStorage.getItem("notes")) || {};
-  const savedRatings = JSON.parse(localStorage.getItem("ratings")) || {};
+  const savedNotes = readStorage("notes");
+  const savedRatings = readStorage("ratings");
 
   setNotes(savedNotes);
   setRatings(savedRatings);
@@ -45,14 +54,14 @@ function CollectionForm({ favorite }) {
   if (!notes[favorite.id] || !notes[favorite.id].trim() || !ratings[favorite.id]) {
   return;
 }
-    const savedNotes = JSON.parse(localStorage.getItem("notes")) || {};
+    const savedNotes = readStorage("notes");
 
     savedNotes[favorite.id] = notes[favorite.id];
 
     localStorage.setItem("notes", JSON.stringify(savedNotes));
   
 
-    const savedRatings = JSON.parse(localStorage.getItem("ratings")) || {};
+    const savedRatings = readStorage("ratings");
 
    savedRatings[favorite.id] = ratings[favorite.id];
 
