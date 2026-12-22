@@ -14,7 +14,7 @@ function Card ({ show, children }) {
                 <h3>{show.name}</h3>
                 </Link>
                 <p className="card-meta">
-                    {year} · ⭐ {show.rating?.average ?? "–"}
+                    {year} · ⭐ {show.rating?.average ?? "-"}
                 </p>
                 {show.genres?.length > 0 && (
                     <p className="card-genres">{show.genres.join(", ")}</p>
