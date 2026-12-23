@@ -5,8 +5,22 @@ import Card from "../components/Card";
 
 
 
-function MyCollection() {
+  function MyCollection() {
   const { favorites, removeFavorite } = useFavorites();
+
+  function handleRemoveFavorite(id) {
+
+  const savedNotes = JSON.parse(localStorage.getItem("notes")) || {};
+  const savedRatings = JSON.parse(localStorage.getItem("ratings")) || {};
+
+  delete savedNotes[id];
+  delete savedRatings[id];
+
+  localStorage.setItem("notes", JSON.stringify(savedNotes));
+  localStorage.setItem("ratings", JSON.stringify(savedRatings));
+
+    removeFavorite(id);
+  }
 
   if (favorites.length === 0) {
     return (
@@ -35,7 +49,7 @@ function MyCollection() {
               
              <Card show={favorite} > 
                
-               <button className="collection-remove-btn" type="button" onClick={() => removeFavorite(favorite.id)}>
+               <button className="collection-remove-btn" type="button" onClick={() => handleRemoveFavorite(favorite.id)}>
                      Ta bort
                 </button>
 

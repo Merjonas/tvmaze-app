@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState} from "react";
 
 function readStorage(key) {
   try {
@@ -10,18 +10,10 @@ function readStorage(key) {
 
 
 function CollectionForm({ favorite }) {
-  const [notes, setNotes] = useState({});
-  const [ratings, setRatings] = useState({});
+ const [notes, setNotes] = useState(() => readStorage("notes"));
+ const [ratings, setRatings] = useState(() => readStorage("ratings"));
   const [noteError, setNoteError] = useState("");
   const [ratingError, setRatingError] = useState("");
-
-  useEffect(() => {
-  const savedNotes = readStorage("notes");
-  const savedRatings = readStorage("ratings");
-
-  setNotes(savedNotes);
-  setRatings(savedRatings);
-}, []);
 
 
   function handleNoteChange(id, value) {
