@@ -58,7 +58,7 @@ function CollectionForm({ favorite }) {
    savedRatings[favorite.id] = ratings[favorite.id];
 
    localStorage.setItem("ratings", JSON.stringify(savedRatings));
-console.log("Formuläret är godkänt");
+
 }
 
   return (
